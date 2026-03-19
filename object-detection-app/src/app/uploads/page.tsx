@@ -9,11 +9,6 @@ import { StepProgress } from "@/components/ui/progress";
 import { ToastContainer, useToast } from "@/components/ui/toast";
 import { validateFile } from "@/lib/fileUtils";
 import { categorizeError } from "@/lib/api";
-import type {
-  ApiResponse,
-  UploadResponse,
-  AnalysisResponse,
-} from "@/types/api";
 import { ClipLoader } from "react-spinners";
 
 const UPLOAD_STEPS = [
@@ -103,8 +98,7 @@ export default function UploadForm() {
         throw new Error("アップロードに失敗しました");
       }
 
-      const uploadResult =
-        (await uploadResponse.json()) as ApiResponse<UploadResponse>;
+      const uploadResult = await uploadResponse.json();
 
       if (!uploadResult.data) {
         throw new Error("アップロードデータの取得に失敗しました");
@@ -141,6 +135,8 @@ export default function UploadForm() {
         toast.error("AI分析に失敗しました");
         return;
       }
+
+      setCurrentStep(3);
 
       // Supabaseをポーリングして結果を待機
       toast.info("AI分析中... 数分かかる場合があります。");
