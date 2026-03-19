@@ -2,21 +2,21 @@
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import supabase from "../lib/supabaseClient";
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { FileUpload } from '@/components/ui/file-upload';
-import { StepProgress } from '@/components/ui/progress';
-import { ToastContainer, useToast } from '@/components/ui/toast';
-import { validateFile } from '@/lib/fileUtils';
-import { categorizeError } from '@/lib/api';
+import { Button } from "@/components/button";
+import { Card, CardContent } from "@/components/card";
+import { FileUpload } from "@/components/file-upload";
+import { StepProgress } from "@/components/progress";
+import { ToastContainer, useToast } from "@/components/toast";
+import { validateFile } from "@/lib/fileUtils";
+import { categorizeError } from "@/lib/api";
 import { ClipLoader } from "react-spinners";
 
 const UPLOAD_STEPS = [
-  'ファイル選択',
-  'アップロード',
-  'データベース登録',
-  'AI分析',
-  '完了'
+  "ファイル選択",
+  "アップロード",
+  "データベース登録",
+  "AI分析",
+  "完了",
 ];
 
 export default function UploadForm() {
@@ -68,7 +68,7 @@ export default function UploadForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) {
-      toast.error('ファイルが選択されていません');
+      toast.error("ファイルが選択されていません");
       return;
     }
 
@@ -77,12 +77,12 @@ export default function UploadForm() {
 
     try {
       // Step 1: ファイルアップロード
-      toast.info('アップロード中...');
+      toast.info("アップロード中...");
 
       const validation = validateFile(file);
       if (!validation.isValid) {
-        toast.error('無効なファイルです');
-        setIsLoading(false)
+        toast.error("無効なファイルです");
+        setIsLoading(false);
         return;
       }
 
@@ -103,7 +103,7 @@ export default function UploadForm() {
       setCurrentStep(2);
 
       // Step 2: データベース登録
-      toast.info('メタ情報登録中...');
+      toast.info("メタ情報登録中...");
       const { data: videoData, error: dbError } = await supabase
         .from("videos")
         .insert([{ url: uploadResult.data?.url }])
@@ -111,20 +111,20 @@ export default function UploadForm() {
         .single();
 
       if (dbError || !videoData) {
-        throw new Error('データベース登録に失敗しました');
+        throw new Error("データベース登録に失敗しました");
       }
 
       setCurrentStep(3);
 
       // Step 3: AI分析
-      toast.info('AIで分析中...');
+      toast.info("AIで分析中...");
       const analysisResponse = await fetch("api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           video_url: uploadResult.data?.url,
-          video_id: videoData.id
-        })
+          video_id: videoData.id,
+        }),
       });
 
       if (!analysisResponse.ok) {
@@ -133,23 +133,22 @@ export default function UploadForm() {
       }
 
       // Supabaseをポーリングして結果を待機
-      toast.info('AI分析中... 数分かかる場合があります。');
-      const processedVideo = await pollForProcessedUrl(videoData.id)
+      toast.info("AI分析中... 数分かかる場合があります。");
+      const processedVideo = await pollForProcessedUrl(videoData.id);
 
       if (processedVideo) {
         // Step 4: 完了
         setCurrentStep(4);
-        toast.success('完了！');
+        toast.success("完了！");
         router.push(`/videos/${processedVideo.id}`);
       } else {
         setIsLoading(false);
         throw new Error("AI処理がタイムアウトしました。");
       }
-
     } catch (error) {
-      console.error('Upload process error:', error);
+      console.error("Upload process error:", error);
       const errorMessage = categorizeError(error);
-      toast.error('処理に失敗しました', errorMessage, 10000);
+      toast.error("処理に失敗しました", errorMessage, 10000);
       setIsLoading(false);
       setCurrentStep(Math.max(0, currentStep - 1));
     }
@@ -190,7 +189,7 @@ export default function UploadForm() {
                   {isLoading ? (
                     <ClipLoader color="white" size="30" />
                   ) : (
-                    'アップロード＆分析開始'
+                    "アップロード＆分析開始"
                   )}
                 </Button>
               </div>
@@ -200,10 +199,14 @@ export default function UploadForm() {
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                   <h3 className="font-medium text-blue-900 mb-2">処理中...</h3>
                   <p className="text-sm text-blue-700">
-                    {currentStep === 1 && 'ファイルをクラウドストレージにアップロードしています...'}
-                    {currentStep === 2 && 'データベースに動画情報を登録しています...'}
-                    {currentStep === 3 && 'AI による物体検出分析を実行しています。この処理には数分かかる場合があります...'}
-                    {currentStep === 4 && '処理が完了しました！結果ページに移動します...'}
+                    {currentStep === 1 &&
+                      "ファイルをクラウドストレージにアップロードしています..."}
+                    {currentStep === 2 &&
+                      "データベースに動画情報を登録しています..."}
+                    {currentStep === 3 &&
+                      "AI による物体検出分析を実行しています。この処理には数分かかる場合があります..."}
+                    {currentStep === 4 &&
+                      "処理が完了しました！結果ページに移動します..."}
                   </p>
                 </div>
               )}

@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import supabase from "../lib/supabaseClient";
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Play, ExternalLink } from 'lucide-react';
+import { Button } from "@/components/button";
+import { Card, CardContent } from "@/components/card";
+import { Play, ExternalLink } from "lucide-react";
 
 type Video = {
   id: string;
@@ -54,10 +54,8 @@ export default function VideoList() {
                 />
               </div>
               <CardContent className="flex-grow p-4">
-                <h3 className="text-lg font-semibold mb-3">
-                  Video {video.id}
-                </h3>
-                
+                <h3 className="text-lg font-semibold mb-3">Video {video.id}</h3>
+
                 <div className="flex flex-wrap gap-2 mb-4">
                   {video.processed_url && (
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -65,19 +63,22 @@ export default function VideoList() {
                     </span>
                   )}
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                    {new Date(video.created_at).toLocaleDateString('ja-JP')}
+                    {new Date(video.created_at).toLocaleDateString("ja-JP")}
                   </span>
                 </div>
-                
+
                 <div className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" asChild>
-                    <a href={`/videos/${video.id}`} className="flex items-center gap-2">
+                    <a
+                      href={`/videos/${video.id}`}
+                      className="flex items-center gap-2"
+                    >
                       <Play className="h-4 w-4" />
                       詳細表示
                     </a>
                   </Button>
                   <Button variant="outline" size="sm" asChild>
-                    <a 
+                    <a
                       href={video.url}
                       target="_blank"
                       rel="noopener noreferrer"

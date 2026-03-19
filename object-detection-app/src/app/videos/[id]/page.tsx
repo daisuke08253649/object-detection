@@ -1,7 +1,11 @@
 import supabase from "../../lib/supabaseClient";
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from "@/components/card";
 
-export default async function VideoPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function VideoPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   const { data, error } = await supabase
     .from("processed_videos")
@@ -13,9 +17,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
   if (error || !data) {
     return (
       <div className="container mx-auto max-w-2xl py-8 text-center">
-        <h1 className="text-xl text-destructive">
-          動画が見つかりません
-        </h1>
+        <h1 className="text-xl text-destructive">動画が見つかりません</h1>
       </div>
     );
   }
@@ -25,7 +27,7 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
       <h1 className="text-3xl font-bold text-center mb-6">
         分析済み動画の再生
       </h1>
-      
+
       <Card>
         <CardContent className="p-6">
           <div className="flex flex-wrap gap-2 mb-4">
@@ -42,25 +44,30 @@ export default async function VideoPage({ params }: { params: Promise<{ id: stri
           {/* Debug Info */}
           <div className="mb-4 p-2 bg-gray-100 rounded text-xs break-all">
             <p className="font-bold">Debug URL:</p>
-            <a href={data.processed_url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+            <a
+              href={data.processed_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:underline"
+            >
               {data.processed_url}
             </a>
           </div>
-          
+
           <div className="flex justify-center mt-4">
-            <video 
-              controls 
-              src={data.processed_url} 
+            <video
+              controls
+              src={data.processed_url}
               className="w-full max-w-full h-auto rounded-lg shadow-lg"
             >
               <source src={data.processed_url} type="video/mp4" />
               お使いのブラウザは動画タグをサポートしていません。
             </video>
           </div>
-          
+
           {data.created_at && (
             <p className="text-sm text-muted-foreground mt-4 text-center">
-              作成日時: {new Date(data.created_at).toLocaleString('ja-JP')}
+              作成日時: {new Date(data.created_at).toLocaleString("ja-JP")}
             </p>
           )}
         </CardContent>
