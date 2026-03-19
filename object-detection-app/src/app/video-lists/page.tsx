@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import supabase from "../../lib/supabaseClient";
-import { Button } from "@/components/button";
-import { Card, CardContent } from "@/components/card";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Play, ExternalLink } from "lucide-react";
 
 type Video = {

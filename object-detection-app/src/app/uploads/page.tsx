@@ -2,13 +2,18 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import supabase from "../../lib/supabaseClient";
-import { Button } from "@/components/button";
-import { Card, CardContent } from "@/components/card";
-import { FileUpload } from "@/components/file-upload";
-import { StepProgress } from "@/components/progress";
-import { ToastContainer, useToast } from "@/components/toast";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { FileUpload } from "@/components/features/file-upload";
+import { StepProgress } from "@/components/ui/progress";
+import { ToastContainer, useToast } from "@/components/ui/toast";
 import { validateFile } from "@/lib/fileUtils";
 import { categorizeError } from "@/lib/api";
+import type {
+  ApiResponse,
+  UploadResponse,
+  AnalysisResponse,
+} from "@/types/api";
 import { ClipLoader } from "react-spinners";
 
 const UPLOAD_STEPS = [
@@ -98,14 +103,20 @@ export default function UploadForm() {
         throw new Error("アップロードに失敗しました");
       }
 
-      const uploadResult = await uploadResponse.json();
+      const uploadResult =
+        (await uploadResponse.json()) as ApiResponse<UploadResponse>;
+
+      if (!uploadResult.data) {
+        throw new Error("アップロードデータの取得に失敗しました");
+      }
+
       setCurrentStep(2);
 
       // Step 2: データベース登録
       toast.info("メタ情報登録中...");
       const { data: videoData, error: dbError } = await supabase
         .from("videos")
-        .insert([{ url: uploadResult.data?.url }])
+        .insert([{ url: uploadResult.data.url }])
         .select()
         .single();
 
@@ -121,7 +132,7 @@ export default function UploadForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          video_url: uploadResult.data?.url,
+          video_url: uploadResult.data.url,
           video_id: videoData.id,
         }),
       });

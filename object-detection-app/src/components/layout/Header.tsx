@@ -1,5 +1,5 @@
 "use client";
-import { Button } from "@/components/button";
+import { Button } from "@/components/ui/button";
 import { CloudUpload, List } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -25,7 +25,7 @@ export default function Header() {
             <Button
               className="flex items-center gap-2"
               variant="ghost"
-              onClick={() => router.push("/videoLists")}
+              onClick={() => router.push("/video-lists")}
             >
               <List className="h-4 w-4" />
               動画一覧
