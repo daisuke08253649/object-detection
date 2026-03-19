@@ -1,4 +1,4 @@
-import supabase from "../../lib/supabaseClient";
+import supabase from "../../../lib/supabaseClient";
 import { Card, CardContent } from "@/components/card";
 
 export default async function VideoPage({

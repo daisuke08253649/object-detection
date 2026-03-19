@@ -1,7 +1,7 @@
 "use client";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import supabase from "../lib/supabaseClient";
+import supabase from "../../lib/supabaseClient";
 import { Button } from "@/components/button";
 import { Card, CardContent } from "@/components/card";
 import { FileUpload } from "@/components/file-upload";
@@ -25,7 +25,6 @@ export default function UploadForm() {
   const [file, setFile] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
-  const [error, setError] = useState<string | null>(null);
 
   const handleFileSelect = (selectedFile: File) => {
     setFile(selectedFile);

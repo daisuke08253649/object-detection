@@ -4,10 +4,7 @@ export async function POST(request: NextRequest) {
   try {
     const { video_url, video_id } = await request.json();
     if (!video_url || !video_id) {
-      return NextResponse.json(
-        { error: "Missing fields" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
     console.log("Starting analysis for video:", video_id, "URL:", video_url);
@@ -17,19 +14,22 @@ export async function POST(request: NextRequest) {
     if (!apiUrl) {
       return NextResponse.json(
         { error: "AI_INFERENCE_API is not configured" },
-        { status: 500 }
+        { status: 500 },
       );
     }
     const inferenceResponse = await fetch(apiUrl, {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ video_id, video_url }),
     });
 
     if (!inferenceResponse.ok) {
       const text = await inferenceResponse.text();
       console.error("AI API error:", text);
-      return NextResponse.json({ error: "AI inference failed" }, { status: 502 });
+      return NextResponse.json(
+        { error: "AI inference failed" },
+        { status: 502 },
+      );
     }
 
     const result = await inferenceResponse.json();
@@ -40,11 +40,10 @@ export async function POST(request: NextRequest) {
         status: "processing started",
         video_id,
       },
-      { status: 202 } // 202 Accepted: 非同期処理が開始された
+      { status: 202 }, // 202 Accepted: 非同期処理が開始された
     );
-
-  } catch (err: any) {
+  } catch (err) {
     console.error("Error in /api/analyze:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: err }, { status: 500 });
   }
 }

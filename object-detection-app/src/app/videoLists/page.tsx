@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import supabase from "../lib/supabaseClient";
+import supabase from "../../lib/supabaseClient";
 import { Button } from "@/components/button";
 import { Card, CardContent } from "@/components/card";
 import { Play, ExternalLink } from "lucide-react";
